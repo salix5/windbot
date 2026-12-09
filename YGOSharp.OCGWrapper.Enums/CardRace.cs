@@ -1,6 +1,6 @@
 namespace YGOSharp.OCGWrapper.Enums
 {
-    public enum CardRace : long
+    public enum CardRace
     {
         Warrior = 0x1,
         SpellCaster = 0x2,

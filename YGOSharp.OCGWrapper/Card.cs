@@ -12,32 +12,32 @@ namespace YGOSharp.OCGWrapper
             public int Code;
             public int Alias;
             public long Setcode;
-            public long Type;
+            public int Type;
             public int Level;
+            public int Attribute;
+            public int Race;
             public int Attack;
             public int Defense;
             public int LScale;
             public int RScale;
             public int LinkMarker;
-            public long Attribute;
-            public long Race;
         }
 
         public int Id { get; private set; }
         public int Ot { get; private set; }
         public int Alias { get; private set; }
         public long Setcode { get; private set; }
-        public long Type { get; private set; }
+        public int Type { get; private set; }
 
         public int Level { get; private set; }
         public int LScale { get; private set; }
         public int RScale { get; private set; }
         public int LinkMarker { get; private set; }
 
+        public int Attribute { get; private set; }
+        public int Race { get; private set; }
         public int Attack { get; private set; }
         public int Defense { get; private set; }
-        public long Attribute { get; private set; }
-        public long Race { get; private set; }
 
         internal CardData Data { get; private set; }
 
@@ -48,7 +48,7 @@ namespace YGOSharp.OCGWrapper
 
         public bool HasType(CardType type)
         {
-            return (Type & (long)type) != 0;
+            return (Type & (int)type) != 0;
         }
 
         public bool HasSetcode(int value)
@@ -82,15 +82,15 @@ namespace YGOSharp.OCGWrapper
             Ot = reader.GetInt32(1);
             Alias = reader.GetInt32(2);
             Setcode = reader.GetInt64(3);
-            Type = reader.GetInt64(4);
+            Type = reader.GetInt32(4);
 
             int levelInfo = reader.GetInt32(5);
             Level = levelInfo & 0xffff;
             LScale = (levelInfo >> 24) & 0xff;
             RScale = (levelInfo >> 16) & 0xff;
 
-            Race = reader.GetInt64(6);
-            Attribute = reader.GetInt64(7);
+            Race = reader.GetInt32(6);
+            Attribute = reader.GetInt32(7);
             Attack = reader.GetInt32(8);
             Defense = reader.GetInt32(9);
 
