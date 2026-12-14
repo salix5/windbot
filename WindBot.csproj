@@ -103,6 +103,7 @@
     <Compile Include="Game\Room.cs" />
     <Compile Include="Logger.cs" />
     <Compile Include="Program.cs" />
+    <Compile Include="Server.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="WindBotInfo.cs" />
     <Compile Include="YGOSharp.Network\BinaryClient.cs" />
@@ -142,7 +143,9 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="WindBot.ico" />
+    <EmbeddedResource Include="$(ApplicationIcon)">
+      <LogicalName>WindBot.ico</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="SourceGear.sqlite3">
