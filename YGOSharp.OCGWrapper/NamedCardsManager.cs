@@ -22,7 +22,7 @@ namespace YGOSharp.OCGWrapper
 
                 _cards = new Dictionary<int, NamedCard>();
 
-                using (SqliteConnection connection = CardsManager.CreateConnection(databaseFullPath))
+                using (var connection = CardsManager.CreateConnection(databaseFullPath))
                 {
                     connection.Open();
 
