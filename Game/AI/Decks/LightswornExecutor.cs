@@ -611,7 +611,7 @@ namespace WindBot.Game.AI.Decks
         {
             int lightswornNames = Bot.GetGraveyardMonsters()
                 .Where(IsLightsworn)
-                .Select(card => card.Alias > 0 ? card.Alias : card.Id)
+                .Select(card => card.CurrentCode)
                 .Where(id => id != 0)
                 .Distinct()
                 .Count();
@@ -947,17 +947,14 @@ namespace WindBot.Game.AI.Decks
             ClientCard target;
             if (ActivateDescription == Util.GetStringId(CardId.CastelTheSkyblasterMusketeer, 1))
             {
-                target = GetEnemyTargetPriority(
-                    Enemy.GetMonsters().Concat(Enemy.GetSpells()).Where(card => card.IsFaceup()))
-                    .FirstOrDefault();
+                target = GetCastelTarget() ?? GetEnemyTargetPriority(
+                    Enemy.GetMonsters().Concat(Enemy.GetSpells()).Where(CanBeCastelTarget)).FirstOrDefault();
             }
             else
             {
-                target = GetEnemyTargetPriority(
-                    Enemy.GetMonsters().Where(card => card.IsFaceup() && !card.HasType(CardType.Link)))
-                    .FirstOrDefault();
-                if (target != null && Util.GetProblematicEnemyMonster() == null)
-                    return false;
+                var monsters = Enemy.GetMonsters().Where(card => CanBeCastelTarget(card) &&
+                    !card.HasType(CardType.Link) && !card.HasType(CardType.Token)).ToList();
+                target = Util.GetProblematicEnemyMonster(monsters);
             }
             if (target == null)
                 return false;
@@ -1003,7 +1000,7 @@ namespace WindBot.Game.AI.Decks
 
         private bool CastelSummon()
         {
-            return Util.GetProblematicEnemyCard() != null && SelectXyzMaterials(4);
+            return DefaultCastelTheSkyblasterMusketeerSummon() && SelectXyzMaterials(4);
         }
 
         private bool MichaelSummon()
