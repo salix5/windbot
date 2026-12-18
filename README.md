@@ -120,10 +120,6 @@ In order to maintain compatibility, the original `GET /` endpoint remains availa
 
 ## Included source code
 
-### Mono.Data.Sqlite
-
-WindBot uses Mono.Data.Sqlite to read the card database of YGOPro. The provider source was extracted from the [official Mono repository](https://github.com/mono/mono/tree/main/mcs/class/Mono.Data.Sqlite) with a few local changes. See the [Mono.Data.Sqlite README](ThirdParty/Mono.Data.Sqlite/README.md) for details.
-
 ### YGOSharp
 
 [YGOSharp](https://github.com/IceYGO/ygosharp) is a C# server that hosts YGOPro duels using the `ocgcore` library. Upstream development has effectively stopped since March 2020.
