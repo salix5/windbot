@@ -149,5 +149,3 @@ The [WindBot template generator](https://mercury233.me/windbot/gen.html) creates
 ## License
 
 WindBot is distributed under the [MIT License](LICENSE). The included YGOSharp code is also [MIT-licensed](https://github.com/IceYGO/ygosharp/blob/master/LICENSE).
-
-Mono.Data.Sqlite includes public domain and MIT-licensed code. See its [license notices](ThirdParty/Mono.Data.Sqlite/README.md#license-notices) for details. The [bundled SQLite DLLs](ThirdParty/sqlite/README.md) are in the [public domain](https://www.sqlite.org/copyright.html).
