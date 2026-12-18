@@ -14,7 +14,6 @@ namespace BotWrapper
         public static extern int MessageBox(IntPtr hWnd, string lpText, string lpCaption, int uType);
 
         const int MB_ICONERROR = 0x00000010;
-        static readonly Random rand = new Random();
 
         static int Main(string[] args)
         {
