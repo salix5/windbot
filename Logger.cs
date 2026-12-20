@@ -23,7 +23,7 @@ namespace WindBot
         public static void WriteLine(string message)
         {
             lock (_syncRoot)
-                Console.WriteLine($"[{DateTime.Now: yy-MM-dd HH:mm:ss}] {message}");
+                Console.WriteLine($"[{DateTime.Now:yy-MM-dd HH:mm:ss}] {message}");
         }
 
         public static void DebugWriteLine(string message, bool printStackTrace = false)
@@ -31,7 +31,7 @@ namespace WindBot
 #if DEBUG
             lock (_syncRoot)
             {
-                Console.WriteLine($"[{DateTime.Now: yy-MM-dd HH:mm:ss}] {message}");
+                Console.WriteLine($"[{DateTime.Now:yy-MM-dd HH:mm:ss}] {message}");
                 if (printStackTrace)
                     Console.WriteLine(new System.Diagnostics.StackTrace(1, true).ToString());
             }
