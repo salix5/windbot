@@ -445,11 +445,18 @@ namespace WindBot.Game.AI
         /// <returns>false if the attack shouldn't be done.</returns>
         public override bool OnPreBattleBetween(ClientCard attacker, ClientCard defender)
         {
+            return DefaultPreBattleBetween(attacker, defender, false);
+        }
+
+        protected bool DefaultPreBattleBetween(ClientCard attacker, ClientCard defender, bool canBanishAfterDamage)
+        {
+            canBanishAfterDamage = canBanishAfterDamage && !attacker.IsDisabled() &&
+                defender.IsFaceup() && !defender.IsMonsterHasPreventActivationEffectInBattle();
             bool catastorCanDestroy = attacker.IsCode(_CardId.AllyOfJusticeCatastor) && !attacker.IsDisabled() &&
                 DefaultIsCatastorTarget(defender);
             if (!attacker.IsMonsterHasPreventActivationEffectInBattle())
             {
-                if (defender.IsMonsterInvincible() && defender.IsDefense())
+                if (defender.IsMonsterInvincible() && defender.IsDefense() && !canBanishAfterDamage)
                     return false;
 
                 if (defender.IsMonsterDangerous())
@@ -559,8 +566,11 @@ namespace WindBot.Game.AI
             if (defender.IsCode(_CardId.RescueACEHydrant) && !defender.IsDisabled() && Enemy.GetMonsters().Any(monster => monster.HasSetcode(_Setcode.RescueACE) && !monster.IsCode(_CardId.RescueACEHydrant)))
                 return false;
 
-            if (Enemy.HasInSpellZone(_CardId.BarrierOfTheVoicelessVoice, true) && Enemy.HasInMonstersZone(_CardId.LoThePrayersOfTheVoicelessVoice, faceUp: true)
-                && Enemy.GetMonsters().Any(card => card.HasType(CardType.Ritual) && card.IsFaceup()) && !defender.HasType(CardType.Ritual))
+            if ((defender.IsFacedown() || !defender.HasType(CardType.Ritual)) &&
+                Enemy.HasInSpellZone(_CardId.BarrierOfTheVoicelessVoice, notDisabled: true, faceUp: true) &&
+                Enemy.MonsterZone.Any(ritual => ritual != null && ritual.IsFaceup() && ritual.HasType(CardType.Ritual) && ritual.HasAttribute(CardAttribute.Light) &&
+                    (Enemy.HasInSpellZone(_CardId.LoThePrayersOfTheVoicelessVoice, faceUp: true) ||
+                     Enemy.MonsterZone.Any(lo => lo != null && lo != ritual && lo.IsFaceup() && lo.IsCode(_CardId.LoThePrayersOfTheVoicelessVoice)))))
                 return false;
 
             if (Enemy.HasInSpellZone(_CardId.ElfnotesRhapsodiaOfMadness, true))
@@ -569,6 +579,11 @@ namespace WindBot.Game.AI
                 if (centerMonster != null && defender != centerMonster)
                     return false;
             }
+
+            // 伤害计算后才能除外，必须先承受修正后的战斗伤害。
+            if (canBanishAfterDamage && defender.RealPower >= attacker.RealPower &&
+                defender.RealPower - attacker.RealPower < Bot.LifePoints)
+                attacker.RealPower = defender.RealPower + 1;
 
             return true;
         }
@@ -2164,20 +2179,20 @@ namespace WindBot.Game.AI
             return true;
         }
 
-        protected static bool CanBeCastelTarget(ClientCard card)
+        protected static bool DefaultFaceUpAndCanBeMonsterTarget(ClientCard card)
         {
             return card.IsFaceup() && !card.IsShouldNotBeTarget() && !card.IsShouldNotBeMonsterTarget();
         }
 
-        protected ClientCard GetCastelTarget()
+        protected ClientCard DefaultGetCastelTarget()
         {
-            return Util.GetProblematicEnemyCard(Enemy.GetMonsters().Where(CanBeCastelTarget).ToList(),
-                Enemy.GetSpells().Where(CanBeCastelTarget));
+            return Util.GetProblematicEnemyCard(Enemy.GetMonsters().Where(DefaultFaceUpAndCanBeMonsterTarget).ToList(),
+                Enemy.GetSpells().Where(DefaultFaceUpAndCanBeMonsterTarget));
         }
 
         protected bool DefaultCastelTheSkyblasterMusketeerSummon()
         {
-            return GetCastelTarget() != null;
+            return DefaultGetCastelTarget() != null;
         }
 
         /// <summary>
@@ -2187,7 +2202,9 @@ namespace WindBot.Game.AI
         {
             if (ActivateDescription == Util.GetStringId(_CardId.CastelTheSkyblasterMusketeer, 0))
                 return false;
-            ClientCard target = GetCastelTarget();
+            ClientCard target = DefaultGetCastelTarget()
+                ?? Util.GetBestEnemyMonster(Enemy.GetMonsters().Where(DefaultFaceUpAndCanBeMonsterTarget))
+                ?? Enemy.GetSpells().FirstOrDefault(DefaultFaceUpAndCanBeMonsterTarget);
             if (target != null)
             {
                 AI.SelectCard(0);
