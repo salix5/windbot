@@ -30,16 +30,13 @@ jobs:
     - name: Setup MSBuild.exe
       uses: microsoft/setup-msbuild@v3
 
-    - name: Restore NuGet packages
-      run: nuget restore $env:Solution_Name
-
     - name: Build
-      run: msbuild $env:Solution_Name /t:Build /p:Configuration=Release /p:Platform=x64
+      run: msbuild $env:Solution_Name /restore /t:Build /p:Configuration=Release /p:Platform=x64
 
     - name: Pack
       run: |
         mkdir dist
-        xcopy /e /y bin\Release dist\WindBot\
+        xcopy /e /y bin\x64\Release\net48 dist\WindBot\
         xcopy /y BotWrapper\bin\Release\bot.conf dist\
         xcopy /y BotWrapper\bin\Release\load-once.conf dist\
         xcopy /y BotWrapper\bin\Release\bot.exe dist\
@@ -99,5 +96,5 @@ jobs:
       uses: actions/upload-artifact@v7
       with:
         name: WindBot-mono
-        path: bin/Release/
+        path: bin/x64/Release/net48/
         if-no-files-found: error

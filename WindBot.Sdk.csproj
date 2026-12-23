@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <Platforms>x64;x86</Platforms>
+    <Platform Condition="'$(Platform)' == ''">x64</Platform>
+    <RootNamespace>WindBot</RootNamespace>
+    <AssemblyName>WindBot</AssemblyName>
+    <StartupObject>WindBot.Program</StartupObject>
+    <ApplicationIcon>WindBot.ico</ApplicationIcon>
+    <LangVersion>8</LangVersion>
+    <CodePage>65001</CodePage>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <DefaultItemExcludes>$(DefaultItemExcludes);BotWrapper\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>WindBot</AssemblyTitle>
+    <Description>A C# bot for YGOPro.</Description>
+    <Company>IceYGO</Company>
+    <Product>WindBot</Product>
+    <Copyright>Copyright © IceYGO 2015-2026</Copyright>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.15.0.0</FileVersion>
+    <InformationalVersion>$(FileVersion)</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Decks\*.ydk" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Dialogs\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SourceGear.sqlite3" Version="3.53.4" />
+    <PackageReference Include="System.Data.SQLite" Version="2.0.4" />
+  </ItemGroup>
+
+</Project>
