@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
 
 namespace WindBot.Game.AI
@@ -23,9 +22,6 @@ namespace WindBot.Game.AI
 
         private static Dictionary<string, DeckInstance> _decks;
         private static List<DeckInstance> _list;
-
-        internal static IEnumerable<string> NormalDeckNames =>
-            _decks.Where(pair => pair.Value.Level == "Normal").Select(pair => pair.Key);
 
         public static void Init()
         {

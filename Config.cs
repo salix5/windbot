@@ -11,9 +11,6 @@ namespace WindBot
         {
             public const string ConfigFile = "WindBot.user.conf";
             public const string DbPath = "cards.cdb";
-            public const bool ServerMode = false;
-            public const string ServerAddress = "127.0.0.1";
-            public const int ServerPort = 2399;
             public const bool UsePreErrataEffects = false;
 
             public const string Name = "WindBot";
@@ -34,9 +31,6 @@ namespace WindBot
 
         public static string ConfigFile { get; private set; }
         public static string DbPath { get; private set; }
-        public static bool ServerMode { get; private set; }
-        public static string ServerAddress { get; private set; }
-        public static int ServerPort { get; private set; }
 
         public static bool UsePreErrataEffects { get; internal set; }
 
@@ -94,9 +88,6 @@ namespace WindBot
 
             // Priority 4: Built-in defaults
             DbPath = fields.GetString(nameof(DbPath), Defaults.DbPath);
-            ServerMode = fields.GetBool(nameof(ServerMode), Defaults.ServerMode);
-            ServerAddress = fields.GetString(nameof(ServerAddress), Defaults.ServerAddress);
-            ServerPort = fields.GetInt(nameof(ServerPort), Defaults.ServerPort);
             UsePreErrataEffects = fields.GetBool(nameof(UsePreErrataEffects), Defaults.UsePreErrataEffects);
 
             // Per-bot settings are also loaded here, used as defaults for new WindBotInfo instances.
@@ -110,7 +101,7 @@ namespace WindBot
             HostInfo = fields.GetString(nameof(HostInfo), Defaults.HostInfo);
             Version = fields.GetInt(nameof(Version), Defaults.Version);
             Hand = fields.GetInt(nameof(Hand), Defaults.Hand);
-            Seed = ServerMode ? Defaults.Seed : fields.GetInt(nameof(Seed), Defaults.Seed);
+            Seed = fields.GetInt(nameof(Seed), Defaults.Seed);
             GoFirst = fields.GetBool(nameof(GoFirst), Defaults.GoFirst);
             Debug = fields.GetBool(nameof(Debug), Defaults.Debug);
             Chat = fields.GetBool(nameof(Chat), Defaults.Chat);

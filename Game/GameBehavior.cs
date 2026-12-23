@@ -349,7 +349,6 @@ namespace WindBot.Game
 
         private void OnChat(BinaryReader packet)
         {
-            if (Config.ServerMode) return;
             int player = packet.ReadUInt16();
             string message = packet.ReadUnicode(256);
             if (player < 4)

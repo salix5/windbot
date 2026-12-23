@@ -35,18 +35,14 @@ Contributor guidance for creating and modifying deck AIs is available in `AGENTS
 - `UsePreErrataEffects`: Set to `True` if the server uses pre-errata card effects.
 - `Config`: Selects the user configuration file. This option is only read from the command line.
 - `DbPath`: Lists candidate YGOPro database files. See the `Database paths` section below.
-- `ServerMode`: Set to `True` to run WindBot in server mode, providing an HTTP interface to run the bots. `serve` is a command-line shortcut for `ServerMode=True`.
-- `ServerAddress`: The HTTP listen address in server mode. The default is `127.0.0.1` (IPv4 loopback).
-- `ServerPort`: The HTTP listen port in server mode. The default is `2399`.
 
 ## Configuration
 
 WindBot uses the first available value for each option in the following order.
 
-1. **HTTP request (server mode only).** Pass each option as a query parameter in the `/runbot` request. Some options cannot be set this way.
-2. **Command line.** Pass each option as a separate argument, as in `Name=WindBot Deck=Blue-Eyes`.
-3. **User configuration.** WindBot reads `WindBot.user.conf` from the working directory unless you specify another file on the command line with `Config=path/to/file.conf`. Write one `Key=Value` pair per line. WindBot ignores blank lines and lines starting with `#`.
-4. **Application configuration.** WindBot reads the XML `appSettings` section of `WindBot.exe.config`. Package maintainers can customize this file to match their distribution. Keep personal settings in the user configuration file because updates may overwrite `WindBot.exe.config`.
+1. **Command line.** Pass each option as a separate argument, as in `Name=WindBot Deck=Blue-Eyes`.
+2. **User configuration.** WindBot reads `WindBot.user.conf` from the working directory unless you specify another file on the command line with `Config=path/to/file.conf`. Write one `Key=Value` pair per line. WindBot ignores blank lines and lines starting with `#`.
+3. **Application configuration.** WindBot reads the XML `appSettings` section of `WindBot.exe.config`. Package maintainers can customize this file to match their distribution. Keep personal settings in the user configuration file because updates may overwrite `WindBot.exe.config`.
 
 ## Database paths
 
@@ -96,63 +92,8 @@ DeckCode=AgAAAAEAAACjqVcF0iNuAa8j3gA=
 
 ## Server mode
 
-Server mode exposes an HTTP endpoint that starts a bot for each valid request.
-
-Start the HTTP server with the default settings:
-
-```text
-WindBot.exe serve
-```
-
-You can set `ServerAddress` and `ServerPort` on the command line, or in a configuration file. Command-line options take precedence.
-
-```text
-WindBot.exe serve ServerAddress=127.0.0.1 ServerPort=8080
-```
-
-**Use `GET /runbot` to start a bot.** HTTP 200 means the worker thread started. Connecting to the game server happens asynchronously. This example uses the default port:
-
-```text
-http://127.0.0.1:2399/runbot?name=%E2%91%A8&deck=Blue-Eyes&host=127.0.0.1&port=7911&password=example&dialog=cirno.zh-CN
-```
-
-Query parameter names are lowercase. Each request must supply `name`, `deck`, `host`, `port`, and `password`.
-
-Optional parameters include `deckcode`, `dialog`, `version`, `hand`, `seed`, `gofirst`, `debug`, and `chat`. The server does not accept `deckfile`.
-
-To override the selected AI's default deck, URL-encode the [DeckCode](#deckcode) value (especially `+` as `%2B`) and pass it as `deckcode`. The worker checks the code when loading the deck, so HTTP 200 does not guarantee a valid code.
-
-Use `gofirst=true` or `gofirst=false` to override the server setting for one bot.
-
-Append `&seed=42` to set the random seed for this bot alone. HTTP requests accept seeds from `1` to `2147483647`. Omit `seed` for automatic seeding.
-
-Use different seeds for opposing bots in the same duel. Identical seeds can cause an endless series of ties in rock-paper-scissors.
-
-The bot launch API returns UTF-8 JSON with a boolean `success` and a human-readable `message`. For example, a successful request returns HTTP 200 with this body:
-
-```json
-{"success":true,"message":"Bot started."}
-```
-
-A missing name returns HTTP 400 with this body:
-
-```json
-{"success":false,"message":"`name` parameter is missing."}
-```
-
-**Use `GET /bots.json` to list available bots.** If `bots.json` exists next to `WindBot.exe`, the server returns its contents unchanged. Otherwise, it lists registered decks with level `Normal`, using the default nickname and dialog. A response with one deck looks like this:
-
-```json
-{"windbots":[{"name":"WindBot","deck":"Blue-Eyes","dialog":"default"}]}
-```
-
-The service has no authentication. Only expose it to trusted callers. On Windows, the service account may need a URL reservation matching the configured prefix.
-
-```text
-netsh http add urlacl url=http://127.0.0.1:2399/ user=Everyone
-```
-
-In order to maintain compatibility, the original `GET /` endpoint remains available, equivalent to `GET /runbot`. Set `ServerAddress` to `+` to listen on all network interfaces, which is the previous behavior.
+Server mode is not supported by default in salix5/windbot for security concern.
+Check the `server` branch if you need server mode.
 
 ## Known issues
 
