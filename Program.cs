@@ -10,7 +10,7 @@ using YGOSharp.OCGWrapper;
 
 namespace WindBot
 {
-    public class Program
+    internal static class Program
     {
         private static int _randomSeed = Environment.TickCount;
         private static readonly ThreadLocal<Random> _random = new ThreadLocal<Random>(
@@ -22,11 +22,6 @@ namespace WindBot
         {
             Logger.WriteLine("WindBot starting...");
 
-            for (int i = 0; i < args.Length; ++i)
-            {
-                if (string.Equals(args[i], "serve", StringComparison.OrdinalIgnoreCase))
-                    args[i] = "ServerMode=True";
-            }
             Config.Init(args, ConfigurationManager.AppSettings);
 
             bool initDataSuccess = InitDatas(Config.DbPath);
@@ -55,24 +50,17 @@ namespace WindBot
                 return;
             }
 
-            if (Config.ServerMode)
+            // Join the host specified on the command line.
+            if (args.Length == 0)
             {
-                Server.Run();
+                Logger.WriteErrorLine("=== WARNING ===", null);
+                Logger.WriteLine("No input found, trying to connect to localhost YGOPro host.");
+                Logger.WriteLine("If it fails, the program will quit silently.");
             }
-            else
-            {
-                // Join the host specified on the command line.
-                if (args.Length == 0)
-                {
-                    Logger.WriteErrorLine("=== WARNING ===", null);
-                    Logger.WriteLine("No input found, trying to connect to localhost YGOPro host.");
-                    Logger.WriteLine("If it fails, the program will quit silently.");
-                }
-                Run(new WindBotInfo());
-            }
+            Run(new WindBotInfo());
         }
 
-        public static bool InitDatas(string databasePath)
+        private static bool InitDatas(string databasePath)
         {
             DecksManager.Init();
             foreach (string path in SplitPaths(databasePath))
@@ -85,13 +73,12 @@ namespace WindBot
             return false;
         }
 
-        internal static void Run(object o)
+        private static void Run(WindBotInfo Info)
         {
             // All errors should be caught instead of causing the program to crash.
             GameClient client = null;
             try
             {
-                WindBotInfo Info = (WindBotInfo)o;
                 if (Info.Seed != 0)
                     _random.Value = new Random(Info.Seed);
                 client = new GameClient(Info);
@@ -109,19 +96,15 @@ namespace WindBot
                             Thread.Sleep(30);
                         #endif
                     }
-                    catch (Exception ex)
+                    catch (Exception ex) when (!Debugger.IsAttached)
                     {
-                        if (Debugger.IsAttached)
-                            throw;
                         Logger.WriteErrorLine("Tick Error", ex);
                     }
                 }
                 Logger.DebugWriteLine(client.Username + " end.");
             }
-            catch (Exception ex)
+            catch (Exception ex) when (!Debugger.IsAttached)
             {
-                if (Debugger.IsAttached)
-                    throw;
                 Logger.WriteErrorLine("Run Error", ex);
             }
             finally
