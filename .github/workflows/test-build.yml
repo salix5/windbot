@@ -37,9 +37,9 @@ jobs:
       run: |
         mkdir dist
         xcopy /e /y bin\x64\Release\net48 dist\WindBot\
-        xcopy /y BotWrapper\bin\Release\bot.conf dist\
-        xcopy /y BotWrapper\bin\Release\load-once.conf dist\
-        xcopy /y BotWrapper\bin\Release\bot.exe dist\
+        xcopy /y BotWrapper\bin\x64\Release\net48\bot.conf dist\
+        xcopy /y BotWrapper\bin\x64\Release\net48\load-once.conf dist\
+        xcopy /y BotWrapper\bin\x64\Release\net48\bot.exe dist\
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v7
