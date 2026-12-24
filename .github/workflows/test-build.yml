@@ -27,22 +27,16 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v6
 
-    - name: Setup MSBuild.exe
-      uses: microsoft/setup-msbuild@v3
-
-    - name: Restore NuGet packages
-      run: nuget restore $env:Solution_Name
-
     - name: Build
-      run: msbuild $env:Solution_Name /t:Build /p:Configuration=Release /p:Platform=x64
+      run: dotnet build $env:Solution_Name -c Release -p:Platform=x64
 
     - name: Pack
       run: |
         mkdir dist
-        xcopy /e /y bin\Release dist\WindBot\
-        xcopy /y BotWrapper\bin\Release\bot.conf dist\
-        xcopy /y BotWrapper\bin\Release\load-once.conf dist\
-        xcopy /y BotWrapper\bin\Release\bot.exe dist\
+        xcopy /e /y bin\x64\Release\net48 dist\WindBot\
+        xcopy /y BotWrapper\bin\x64\Release\net48\bot.conf dist\
+        xcopy /y BotWrapper\bin\x64\Release\net48\load-once.conf dist\
+        xcopy /y BotWrapper\bin\x64\Release\net48\bot.exe dist\
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v7
@@ -83,7 +77,7 @@ jobs:
     permissions:
       contents: read
     container:
-      image: mono:6.8.0.123
+      image: mono:6.12.0.182
 
     env:
       Solution_Name: WindBot.sln
@@ -99,5 +93,13 @@ jobs:
       uses: actions/upload-artifact@v7
       with:
         name: WindBot-mono
-        path: bin/Release/
+        path: bin/x64/Release/net48/
         if-no-files-found: error
+
+    - name: Smoke test on Mono
+      run: |
+        DIR="bin/x64/Release/net48"
+        curl -fsSL -o "$DIR/cards.cdb" "https://github.com/salix5/cdb/releases/latest/download/cards.cdb"
+        ls -la "$DIR"
+        ldd "$DIR/libe_sqlite3.so"
+        timeout 10s mono "$DIR/WindBot.exe"
