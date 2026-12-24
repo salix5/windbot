@@ -95,3 +95,10 @@ jobs:
         name: WindBot-mono
         path: bin/x64/Release/net48/
         if-no-files-found: error
+
+    - name: Smoke test on Mono
+      run: |
+        DIR="bin/x64/Release/net48"
+        ls -la "$DIR"
+        ldd "$DIR/libe_sqlite3.so"
+        timeout 10s mono "$DIR/WindBot.exe"
