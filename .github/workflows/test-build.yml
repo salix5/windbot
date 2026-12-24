@@ -99,6 +99,7 @@ jobs:
     - name: Smoke test on Mono
       run: |
         DIR="bin/x64/Release/net48"
+        curl -fsSL -o "$DIR/cards.cdb" "https://github.com/salix5/cdb/releases/latest/download/cards.cdb"
         ls -la "$DIR"
         ldd "$DIR/libe_sqlite3.so"
         timeout 10s mono "$DIR/WindBot.exe"
