@@ -47,4 +47,12 @@
     <PackageReference Include="System.Data.SQLite" Version="2.0.4" />
   </ItemGroup>
 
+  <Target Name="CopySourceGearLinuxNative" AfterTargets="Build" Condition="'$(MSBuildRuntimeType)' == 'Mono'">
+    <PropertyGroup>
+    <_LinuxSqliteSo>$(PkgSourceGear_sqlite3)/runtimes/linux-x64/native/libe_sqlite3.so</_LinuxSqliteSo>
+    </PropertyGroup>
+    <Copy SourceFiles="$(_LinuxSqliteSo)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+    <Delete Files="$(OutDir)e_sqlite3.dll" />
+  </Target>
+
 </Project>
