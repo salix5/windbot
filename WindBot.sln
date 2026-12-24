@@ -3,9 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.37531.7
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WindBot", "WindBot.csproj", "{3E7FAF67-A27D-4A61-B161-93AD4414183E}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WindBot", "WindBot.Sdk.csproj", "{3E7FAF67-A27D-4A61-B161-93AD4414183E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BotWrapper", "BotWrapper\BotWrapper.csproj", "{0665CA3B-C14F-40EC-ABFB-AD46A695F5A3}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BotWrapper", "BotWrapper\BotWrapper.Sdk.csproj", "{0665CA3B-C14F-40EC-ABFB-AD46A695F5A3}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <Platforms>x64;x86</Platforms>
+    <Platform Condition="'$(Platform)' == ''">x64</Platform>
+    <RootNamespace>BotWrapper</RootNamespace>
+    <AssemblyName>Bot</AssemblyName>
+    <StartupObject>BotWrapper.BotWrapper</StartupObject>
+    <ApplicationIcon>WindBot.ico</ApplicationIcon>
+    <CodePage>65001</CodePage>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <AssemblyTitle>BotWrapper</AssemblyTitle>
+    <Description>The Bot.exe wrapper of WindBot.</Description>
+    <Company>IceYGO</Company>
+    <Product>WindBot</Product>
+    <Copyright>Copyright © IceYGO 2015-2025</Copyright>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <InformationalVersion>$(FileVersion)</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Update="bot.conf" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="load-once.conf" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
