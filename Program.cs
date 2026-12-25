@@ -15,9 +15,9 @@ namespace WindBot
         private static readonly ThreadLocal<Random> _random = new ThreadLocal<Random>(() =>
         {
             byte[] seed = new byte[sizeof(int)];
-            using (var rng = System.Security.Cryptography.RandomNumberGenerator.Create())
-                rng.GetBytes(seed);
-            return new Random(BitConverter.ToInt32(seed, 0) & int.MaxValue);
+            using var rng = System.Security.Cryptography.RandomNumberGenerator.Create();
+            rng.GetBytes(seed);
+            return new Random(BitConverter.ToInt32(seed, 0));
         });
 
         internal static Random Rand => _random.Value;
